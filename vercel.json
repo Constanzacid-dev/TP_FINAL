@@ -1,0 +1,8 @@
+{
+    "rewerites": [
+        {
+            "source": "/(.*)", 
+            "destination": "/"
+        }
+    ]
+}
