@@ -1,5 +1,5 @@
 {
-    "rewerites": [
+    "rewrites": [
         {
             "source": "/(.*)", 
             "destination": "/"
