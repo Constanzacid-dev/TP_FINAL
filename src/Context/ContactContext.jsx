@@ -77,10 +77,45 @@ export function ContactContextProvider (props){
     return null
 }
 
+    function crearMensaje(user_id, content) {
+        const contactoExiste = contacts.some(
+            (contact) => Number(contact.id) === Number(user_id)
+        )
+
+        if (!contactoExiste) {
+            return null
+        }
+
+        const nuevoMensaje = {
+            autor: 'YO',
+            contenido: content,
+            estado: 'ENVIADO',
+            fecha: `Hoy a las ${new Date().toLocaleTimeString('es-AR', {
+                hour: '2-digit',
+                minute: '2-digit'
+            })}`
+        }
+
+        setContacts((prevContacts) =>
+            prevContacts.map((contact) => {
+                if (Number(contact.id) !== Number(user_id)) {
+                    return contact
+                }
+                return {
+                    ...contact,
+                    mensajes: [...contact.mensajes, nuevoMensaje]
+                }
+            })
+        )
+
+        return nuevoMensaje
+    }
+
     //Este providerValues es el objeto que retorna mi contexto cuando se lo quiera consumir
     const providerValues = {
         contacts: contacts,
-        getContactById: getContactById
+        getContactById: getContactById,
+        crearMensaje: crearMensaje
     }
     return (
         <ContactContext.Provider

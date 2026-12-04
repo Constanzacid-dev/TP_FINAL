@@ -2,13 +2,34 @@ import React, { useContext } from 'react'
 import { ContactContext } from '../../Context/ContactContext'
 import { Link } from 'react-router'
 
-export default function ContactList() {
+const normalize = (text) =>
+  text
+    .toString()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+
+export default function ContactList({ searchTerm = '' }) {
 const result = useContext(ContactContext)
 
 const contacts = result.contacts
 
+const normalizedSearch = normalize(searchTerm.trim())
+
+const filteredContacts = normalizedSearch
+  ? contacts.filter((contact) => normalize(contact.nombre).includes(normalizedSearch))
+  : contacts
+
+if (filteredContacts.length === 0) {
+  return (
+    <div>
+      <p className="sidebar__empty">No se encontraron contactos</p>
+    </div>
+  )
+}
+
 const contactListJSX = []
-for(const contact of contacts){
+for(const contact of filteredContacts){
 let ultimo_mensaje = contact.mensajes[contact.mensajes.length -1].contenido
     contactListJSX.push(
       
