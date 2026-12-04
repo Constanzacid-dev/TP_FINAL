@@ -1,0 +1,31 @@
+:root {
+  --wa-bg: #111b21;
+  --wa-panel: #202c33;
+  --wa-hover: #2a3942;
+  --wa-border: #222d34;
+  --wa-text: #e9edef;
+  --wa-text-muted: #8696a0;
+  --wa-accent: #00a884;
+  --wa-font: "Segoe UI", Helvetica, Arial, sans-serif;
+  --wa-sidebar-width: clamp(300px, 30%, 420px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--wa-font);
+  background: var(--wa-bg);
+  color: var(--wa-text);
+  -webkit-font-smoothing: antialiased;
+}

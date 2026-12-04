@@ -7,6 +7,8 @@ import NotFoundScreen from './Screens/NotFoundScreen'
 import ContactDetailScreen from './Screens/ContactDetailScreen'
 import { ContactDetailContextProvider } from './Context/ContactDetailContext'
 
+
+
 export default function App() {
   return (
     <Routes>
