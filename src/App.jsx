@@ -5,6 +5,7 @@ import { LoginScreen } from './Screens/LoginScreen'
 import RegisterScreen from './Screens/RegisterScreen'
 import NotFoundScreen from './Screens/NotFoundScreen'
 import ContactDetailScreen from './Screens/ContactDetailScreen'
+import ContactProfileScreen from './Screens/ContactProfileScreen'
 import { ContactDetailContextProvider } from './Context/ContactDetailContext'
 
 
@@ -37,7 +38,7 @@ export default function App() {
         />  
       <Route 
         path='/contact/:contact_id/profile'
-        element={<ContactDetailScreen/>}
+        element={<ContactProfileScreen/>}
         />
 
         </Route>

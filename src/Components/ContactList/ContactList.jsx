@@ -34,6 +34,7 @@ let ultimo_mensaje = contact.mensajes[contact.mensajes.length -1].contenido
     contactListJSX.push(
       
 <Link key={contact.id} to={'/contact/' + contact.id}>
+    <img className="sidebar__avatar" src={contact.avatar} alt="" />
     <h2>{contact.nombre}</h2>
     <p>{ultimo_mensaje}</p>
     <div>{contact.ultima_conexion}</div>
