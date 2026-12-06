@@ -1,4 +1,3 @@
-import Navbar from "../Components/Navbar/Navbar";
 import Sidebar from "../Components/Sidebar/Sidebar";
 import EmptyChat from "../Components/EmptyChat/EmptyChat";
 

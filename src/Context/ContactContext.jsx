@@ -315,27 +315,41 @@ export function ContactContextProvider (props){
             return null
         }
 
+        const horaEnvio = new Date().toLocaleTimeString('es-AR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        })
+
         const nuevoMensaje = {
             autor: 'YO',
             contenido: content,
             estado: 'ENVIADO',
-            fecha: `Hoy a las ${new Date().toLocaleTimeString('es-AR', {
-                hour: '2-digit',
-                minute: '2-digit'
-            })}`
+            fecha: `Hoy a las ${horaEnvio}`
         }
 
-        setContacts((prevContacts) =>
-            prevContacts.map((contact) => {
-                if (Number(contact.id) !== Number(user_id)) {
-                    return contact
-                }
-                return {
-                    ...contact,
-                    mensajes: [...contact.mensajes, nuevoMensaje]
-                }
-            })
-        )
+        setContacts((prevContacts) => {
+            const contactoActualizado = prevContacts.find(
+                (contact) => Number(contact.id) === Number(user_id)
+            )
+
+            if (!contactoActualizado) {
+                return prevContacts
+            }
+
+            const contactosRestantes = prevContacts.filter(
+                (contact) => Number(contact.id) !== Number(user_id)
+            )
+
+            return [
+                {
+                    ...contactoActualizado,
+                    ultima_conexion: `Hoy ${horaEnvio}`,
+                    mensajes: [...contactoActualizado.mensajes, nuevoMensaje]
+                },
+                ...contactosRestantes
+            ]
+        })
 
         return nuevoMensaje
     }

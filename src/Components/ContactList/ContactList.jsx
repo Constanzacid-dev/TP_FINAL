@@ -1,6 +1,6 @@
 import React, { useContext } from 'react'
 import { ContactContext } from '../../Context/ContactContext'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 
 const normalize = (text) =>
   text
@@ -10,6 +10,7 @@ const normalize = (text) =>
     .toLowerCase()
 
 export default function ContactList({ searchTerm = '' }) {
+const location = useLocation()
 const result = useContext(ContactContext)
 
 const contacts = result.contacts
@@ -33,7 +34,10 @@ for(const contact of filteredContacts){
 let ultimo_mensaje = contact.mensajes[contact.mensajes.length -1].contenido
     contactListJSX.push(
       
-<Link key={contact.id} to={'/contact/' + contact.id}>
+<Link
+  key={contact.id}
+  to={{ pathname: '/contact/' + contact.id, search: location.search }}
+>
     <img className="sidebar__avatar" src={contact.avatar} alt="" />
     <h2>{contact.nombre}</h2>
     <p>{ultimo_mensaje}</p>

@@ -6,7 +6,7 @@
   gap: 12px;
   min-height: 100vh;
   min-height: 100dvh;
-  margin-left: var(--wa-sidebar-width);
+  margin-left: calc(var(--wa-rail-width) + var(--wa-sidebar-width));
   padding: 40px 24px;
   text-align: center;
   color: var(--wa-text-muted);

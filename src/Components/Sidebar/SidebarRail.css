@@ -1,0 +1,230 @@
+.sidebar-rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--wa-rail-width);
+  height: 100vh;
+  height: 100dvh;
+  padding: 10px 0 14px;
+  background: var(--wa-bg);
+  border-right: 1px solid var(--wa-border);
+}
+
+.sidebar-rail__group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.sidebar-rail__group--bottom {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.sidebar-rail__item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--wa-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.sidebar-rail__item:hover {
+  color: var(--wa-text);
+  background: var(--wa-hover);
+}
+
+.sidebar-rail__item:active {
+  transform: scale(0.94);
+}
+
+.sidebar-rail__item:focus-visible {
+  outline: 2px solid var(--wa-accent);
+  outline-offset: 2px;
+}
+
+.sidebar-rail__item--active {
+  color: var(--wa-text);
+}
+
+.sidebar-rail__item svg {
+  display: block;
+}
+
+/* Tooltip que aparece al pasar el mouse o enfocar un ícono */
+.sidebar-rail__item::after,
+.sidebar-rail__profile::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 10px);
+  z-index: 20;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--wa-text);
+  white-space: nowrap;
+  background: #233138;
+  border: 1px solid rgba(233, 237, 239, 0.08);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-4px, -50%);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.sidebar-rail__item:hover::after,
+.sidebar-rail__item:focus-visible::after,
+.sidebar-rail__profile:hover::after,
+.sidebar-rail__profile:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.sidebar-rail__profile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.sidebar-rail__avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  color: #c7d0d5;
+  background: var(--wa-hover);
+  border: 1px solid rgba(233, 237, 239, 0.14);
+  border-radius: 50%;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar-rail__avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.sidebar-rail__profile:hover .sidebar-rail__avatar,
+.sidebar-rail__profile:focus-visible .sidebar-rail__avatar {
+  background: #374248;
+  border-color: rgba(233, 237, 239, 0.3);
+}
+
+.sidebar-rail__profile:focus-visible {
+  outline: 2px solid var(--wa-accent);
+  outline-offset: 2px;
+}
+
+.sidebar-rail__settings {
+  position: relative;
+  display: flex;
+}
+
+/* Evita que el tooltip se superponga con el menú de confirmación */
+.sidebar-rail__item--confirming::after {
+  display: none;
+}
+
+.sidebar-rail__confirm {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% + 10px);
+  z-index: 30;
+  width: 200px;
+  padding: 12px;
+  background: #233138;
+  border: 1px solid rgba(233, 237, 239, 0.08);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  animation: sidebar-rail-confirm-in 0.14s ease-out;
+}
+
+.sidebar-rail__confirm-text {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--wa-text);
+}
+
+.sidebar-rail__confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.sidebar-rail__confirm-button {
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--wa-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-rail__confirm-button:hover {
+  color: var(--wa-text);
+  background: var(--wa-hover);
+}
+
+.sidebar-rail__confirm-button--danger {
+  color: #f15c6d;
+}
+
+.sidebar-rail__confirm-button--danger:hover {
+  color: #ff8a94;
+  background: rgba(241, 92, 109, 0.12);
+}
+
+.sidebar-rail__confirm-button:focus-visible {
+  outline: 2px solid var(--wa-accent);
+  outline-offset: 2px;
+}
+
+@keyframes sidebar-rail-confirm-in {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar-rail {
+    display: none;
+  }
+}

@@ -1,16 +1,32 @@
 import React from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import './ContactCard.css'
 
-export default function ContactCard({ contact }) {
+export default function ContactCard({
+  contact,
+  title = 'Info. del contacto',
+  backTo,
+  meta,
+  ctaTo,
+  ctaLabel = 'Volver al chat',
+  secondaryAction
+}) {
+  const location = useLocation()
+  const contactPath = `/contact/${contact.id}`
+  const search = location.search
+  const metaItems = meta ?? [
+    { label: 'Última conexión', value: contact.ultima_conexion },
+    { label: 'Mensajes', value: contact.mensajes.length }
+  ]
+
   return (
     <main className="contact-card" aria-label={`Información de ${contact.nombre}`}>
       <section className="contact-card__panel">
         <header className="contact-card__header">
           <Link
             className="contact-card__back"
-            to={`/contact/${contact.id}`}
-            aria-label="Volver al chat"
+            to={{ pathname: backTo ?? contactPath, search }}
+            aria-label="Volver"
           >
             <svg
               width="22"
@@ -27,7 +43,7 @@ export default function ContactCard({ contact }) {
               <path d="m12 19-7-7 7-7" />
             </svg>
           </Link>
-          <h2 className="contact-card__title">Info. del contacto</h2>
+          <h2 className="contact-card__title">{title}</h2>
         </header>
 
         <img className="contact-card__avatar" src={contact.avatar} alt="" />
@@ -35,19 +51,27 @@ export default function ContactCard({ contact }) {
         <p className="contact-card__estado">{contact.estado}</p>
 
         <dl className="contact-card__meta">
-          <div className="contact-card__meta-item">
-            <dt>Última conexión</dt>
-            <dd>{contact.ultima_conexion}</dd>
-          </div>
-          <div className="contact-card__meta-item">
-            <dt>Mensajes</dt>
-            <dd>{contact.mensajes.length}</dd>
-          </div>
+          {metaItems.map((item) => (
+            <div className="contact-card__meta-item" key={item.label}>
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
         </dl>
 
-        <Link className="contact-card__cta" to={`/contact/${contact.id}`}>
-          Volver al chat
+        <Link className="contact-card__cta" to={{ pathname: ctaTo ?? contactPath, search }}>
+          {ctaLabel}
         </Link>
+
+        {secondaryAction && (
+          <button
+            type="button"
+            className="contact-card__secondary"
+            onClick={secondaryAction.onClick}
+          >
+            {secondaryAction.label}
+          </button>
+        )}
       </section>
     </main>
   )

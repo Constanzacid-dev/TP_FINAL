@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { ContactContext } from '../../Context/ContactContext'
 import './Chat.css'
 
@@ -59,8 +59,10 @@ function MessageStatus({ estado }) {
 
 export default function Chat({ contact }) {
   const { crearMensaje } = useContext(ContactContext)
+  const location = useLocation()
   const [texto, setTexto] = useState('')
   const messagesRef = useRef(null)
+  const inputRef = useRef(null)
   let diaAnterior = ''
 
   useEffect(() => {
@@ -69,6 +71,14 @@ export default function Chat({ contact }) {
       container.scrollTop = container.scrollHeight
     }
   }, [contact.id, contact.mensajes.length])
+
+  // Ajusta el alto del input al contenido (estilo WhatsApp) hasta un máximo.
+  useEffect(() => {
+    const input = inputRef.current
+    if (!input) return
+    input.style.height = 'auto'
+    input.style.height = `${Math.min(input.scrollHeight, 142)}px`
+  }, [texto])
 
   function enviar(event) {
     event?.preventDefault()
@@ -94,7 +104,11 @@ export default function Chat({ contact }) {
   return (
     <main className="chat" aria-label={`Chat con ${contact.nombre}`}>
       <header className="chat__header">
-        <Link className="chat__back" to="/" aria-label="Volver a la lista de contactos">
+        <Link
+          className="chat__back"
+          to={{ pathname: '/', search: location.search }}
+          aria-label="Volver a la lista de contactos"
+        >
           <svg
             width="22"
             height="22"
@@ -113,7 +127,7 @@ export default function Chat({ contact }) {
 
         <Link
           className="chat__identity"
-          to={`/contact/${contact.id}/profile`}
+          to={{ pathname: `/contact/${contact.id}/profile`, search: location.search }}
           aria-label={`Ver información de ${contact.nombre}`}
           title="Info. del contacto"
         >
@@ -219,6 +233,7 @@ export default function Chat({ contact }) {
           </svg>
         </button>
         <textarea
+          ref={inputRef}
           className="chat__input"
           value={texto}
           onChange={(event) => setTexto(event.target.value)}

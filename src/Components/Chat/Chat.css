@@ -3,7 +3,7 @@
   flex-direction: column;
   height: 100vh;
   height: 100dvh;
-  margin-left: var(--wa-sidebar-width);
+  margin-left: calc(var(--wa-rail-width) + var(--wa-sidebar-width));
   background: var(--wa-bg);
 }
 
@@ -124,8 +124,6 @@
   padding: 24px clamp(16px, 5%, 72px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #374248 transparent;
   background-color: var(--wa-bg);
   background-image: url("../../assets/chat-wallpaper.svg");
   background-repeat: repeat;
@@ -147,6 +145,13 @@
 
 .chat__messages::-webkit-scrollbar-thumb:hover {
   background: #4a5c66;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .chat__messages {
+    scrollbar-width: thin;
+    scrollbar-color: #374248 transparent;
+  }
 }
 
 /* Separador de día */
@@ -262,7 +267,7 @@
   display: flex;
   align-items: flex-end;
   gap: 6px;
-  padding: 10px clamp(12px, 4%, 60px);
+  padding: 10px 8px;
   background: var(--wa-panel);
   border-top: 1px solid var(--wa-border);
 }
@@ -306,7 +311,7 @@
   flex: 1 1 auto;
   min-width: 0;
   min-height: 42px;
-  max-height: 120px;
+  max-height: 142px;
   padding: 10px 14px;
   font-family: inherit;
   font-size: 14.5px;
@@ -317,7 +322,46 @@
   border-radius: 10px;
   outline: none;
   resize: none;
+  overflow-y: auto;
   transition: border-color 0.15s ease;
+}
+
+.chat__input::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* Sin botones de flecha arriba/abajo (estilo WhatsApp) */
+.chat__input::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.chat__input::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat__input::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.chat__input::-webkit-scrollbar-thumb {
+  background: #374248;
+  border-radius: 3px;
+}
+
+.chat__input::-webkit-scrollbar-thumb:hover {
+  background: #4a5c66;
+}
+
+/* Firefox (no soporta ::-webkit-scrollbar): barra fina.
+   Va en @supports porque en Chrome las propiedades estándar
+   desactivan las reglas ::-webkit-scrollbar y reaparecen las flechas. */
+@supports not selector(::-webkit-scrollbar) {
+  .chat__input {
+    scrollbar-width: thin;
+    scrollbar-color: #374248 transparent;
+  }
 }
 
 .chat__input::placeholder {
