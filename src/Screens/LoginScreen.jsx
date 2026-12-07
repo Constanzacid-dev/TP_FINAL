@@ -27,7 +27,7 @@ export default function LoginScreen() {
 
   return (
     <div className="auth-screen">
-      <Navbar actionLabel="Crear cuenta" actionTo="/register" />
+      <Navbar />
 
       <main className="auth-screen__main">
         <section className="auth-card" aria-labelledby="login-title">
