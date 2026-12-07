@@ -1,4 +1,6 @@
 import React from 'react'
+import { Link } from 'react-router'
+import meAvatar from '../../assets/avatars/me.svg'
 
 const iconProps = {
   viewBox: '0 0 24 24',
@@ -36,7 +38,7 @@ export default function SidebarHeader({ onNewChat }) {
       <div className="sidebar__actions">
         <button
           type="button"
-          className="sidebar__action"
+          className="sidebar__action sidebar__action--menu"
           aria-label="Menú"
         >
           {menuIcon}
@@ -50,6 +52,15 @@ export default function SidebarHeader({ onNewChat }) {
         >
           {newChatIcon}
         </button>
+
+        <Link
+          className="sidebar__action sidebar__profile-action"
+          to="/profile"
+          aria-label="Mi perfil"
+          title="Mi perfil"
+        >
+          <img className="sidebar__profile-avatar" src={meAvatar} alt="" />
+        </Link>
       </div>
     </header>
   )

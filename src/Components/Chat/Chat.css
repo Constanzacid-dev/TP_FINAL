@@ -21,8 +21,9 @@
 
 .chat__back {
   display: none;
+  align-items: center;
+  justify-content: center;
   flex: 0 0 auto;
-  place-items: center;
   width: 34px;
   height: 34px;
   color: var(--wa-text);
@@ -275,8 +276,9 @@
 /* Botones de acciones laterales (adjuntar, sticker, audio) */
 .chat__icon-button {
   flex: 0 0 auto;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 38px;
   height: 38px;
   margin-bottom: 2px;
@@ -374,8 +376,9 @@
 
 .chat__send {
   flex: 0 0 auto;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 42px;
   height: 42px;
   padding: 0;
@@ -405,13 +408,13 @@
   cursor: not-allowed;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .chat {
     margin-left: 0;
   }
 
   .chat__back {
-    display: grid;
+    display: flex;
   }
 
   .chat__messages {
@@ -431,5 +434,12 @@
     width: 34px;
     height: 34px;
     margin-bottom: 4px;
+  }
+}
+
+/* En 320px priorizamos el ancho del mensaje; el sticker es sólo maquetado */
+@media (max-width: 380px) {
+  .chat__icon-button--sticker {
+    display: none;
   }
 }

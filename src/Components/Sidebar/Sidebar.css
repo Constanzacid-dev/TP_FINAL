@@ -60,8 +60,9 @@
 
 .sidebar__action {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 40px;
   height: 40px;
   padding: 0;
@@ -122,6 +123,18 @@
   display: block;
   width: 1.5rem;
   height: 1.5rem;
+}
+
+.sidebar__profile-action {
+  display: none;
+}
+
+.sidebar__profile-avatar {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 /* Buscador de contactos */
@@ -210,14 +223,10 @@
 }
 
 /* Cada contacto */
-.sidebar a {
-  display: grid;
-  grid-template-columns: 49px minmax(0, 1fr) auto;
-  grid-template-areas:
-    "avatar name time"
-    "avatar message time";
-  column-gap: 12px;
-  row-gap: 2px;
+.sidebar > div a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 12px 16px;
   color: inherit;
   text-decoration: none;
@@ -226,17 +235,17 @@
   transition: background-color 0.15s ease;
 }
 
-.sidebar a:hover,
-.sidebar a:focus-visible {
+.sidebar > div a:hover,
+.sidebar > div a:focus-visible {
   background: var(--wa-hover);
 }
 
-.sidebar a:focus-visible {
+.sidebar > div a:focus-visible {
   outline: 2px solid var(--wa-accent);
   outline-offset: -2px;
 }
 
-.sidebar a:active {
+.sidebar > div a:active {
   background: #2f3f48;
 }
 
@@ -246,22 +255,29 @@
 
 /* Avatar del contacto */
 .sidebar__avatar {
-  grid-area: avatar;
-  align-self: center;
+  flex: 0 0 49px;
   width: 49px;
   height: 49px;
   border-radius: 50%;
   object-fit: cover;
   background-color: var(--wa-hover);
-  flex: 0 0 auto;
+}
+
+/* Texto del contacto (nombre y último mensaje) */
+.sidebar__contact-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 /* Nombre del contacto */
-.sidebar a h2 {
-  grid-area: name;
+.sidebar > div a h2 {
   min-width: 0;
   margin: 0;
   font-size: 17px;
+  line-height: 1.25;
   font-weight: 500;
   color: var(--wa-text);
   white-space: nowrap;
@@ -270,8 +286,7 @@
 }
 
 /* Último mensaje */
-.sidebar a p {
-  grid-area: message;
+.sidebar > div a p {
   min-width: 0;
   margin: 0;
   font-size: 14px;
@@ -283,16 +298,16 @@
 }
 
 /* Última conexión / hora */
-.sidebar a > div {
-  grid-area: time;
-  align-self: start;
-  justify-self: end;
+.sidebar__contact-time {
+  flex: 0 0 auto;
+  align-self: flex-start;
   font-size: 12px;
+  line-height: 1.4;
   color: var(--wa-text-muted);
   white-space: nowrap;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .sidebar {
     left: 0;
     width: 100%;
@@ -308,6 +323,15 @@
   .sidebar__action {
     width: 44px;
     height: 44px;
+  }
+
+  /* El menú decorativo no aporta en móvil; el avatar lleva al perfil */
+  .sidebar__action--menu {
+    display: none;
+  }
+
+  .sidebar__profile-action {
+    display: flex;
   }
 }
 

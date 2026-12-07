@@ -1,5 +1,4 @@
 import { createContext, useState } from "react";
-import { useParams } from "react-router";
 
 import pepeAvatar from '../assets/avatars/pepe.svg'
 import mariaAvatar from '../assets/avatars/maria.svg'

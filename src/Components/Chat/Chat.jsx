@@ -212,7 +212,7 @@ export default function Chat({ contact }) {
         </button>
         <button
           type="button"
-          className="chat__icon-button"
+          className="chat__icon-button chat__icon-button--sticker"
           aria-label="Enviar sticker"
           title="Enviar sticker"
         >

@@ -39,9 +39,11 @@ let ultimo_mensaje = contact.mensajes[contact.mensajes.length -1].contenido
   to={{ pathname: '/contact/' + contact.id, search: location.search }}
 >
     <img className="sidebar__avatar" src={contact.avatar} alt="" />
-    <h2>{contact.nombre}</h2>
-    <p>{ultimo_mensaje}</p>
-    <div>{contact.ultima_conexion}</div>
+    <div className="sidebar__contact-body">
+      <h2>{contact.nombre}</h2>
+      <p>{ultimo_mensaje}</p>
+    </div>
+    <div className="sidebar__contact-time">{contact.ultima_conexion}</div>
 </Link>)
 }
   return (

@@ -1,13 +1,18 @@
 import React from 'react'
 import { Link } from 'react-router'
-import Navbar from '../Components/Navbar/Navbar'
+import './NotFoundScreen.css'
 
 export default function NotFoundScreen() {
   return (
-    <div>
-        <Navbar actionLabel="Volver al inicio" actionTo="/" />
-        <h1>Pagina no encontrada 404</h1>
-        <Link to={'/home'}>Ir a la pantalla principal</Link>
-    </div>
+    <main className="not-found">
+      <p className="not-found__code" aria-hidden="true">404</p>
+      <h1 className="not-found__title">Página no encontrada</h1>
+      <p className="not-found__text">
+        La página que buscás no existe o fue movida.
+      </p>
+      <Link className="not-found__link" to="/">
+        Volver al inicio
+      </Link>
+    </main>
   )
 }
