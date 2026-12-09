@@ -56,7 +56,7 @@ export default function RegisterScreen() {
 
   return (
     <div className="auth-screen">
-      <Navbar actionLabel="Iniciar sesión" actionTo="/login" />
+      <Navbar />
 
       <main className="auth-screen__main">
         <section className="auth-card" aria-labelledby="register-title">
